@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crux · Maths & Science Zone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #0B0F1A;
+    --bg-secondary: #111827;
+    --bg-card: #161D2F;
+    --accent-gold: #F5A623;
+    --accent-blue: #4A90D9;
+    --text-primary: #F0EDE6;
+    --text-muted: #8A95A3;
+    --border: #1E2A3A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.25rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.3s, box-shadow 0.3s, padding 0.3s;
+  }
+
+  nav.scrolled {
+    background: rgba(11, 15, 26, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border);
+    padding: 0.9rem 2.5rem;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+
+  .nav-logo-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+  }
+
+  .nav-logo-sub {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .btn-nav {
+    background: var(--accent-gold);
+    color: #0B0F1A;
+    border: none;
+    padding: 0.55rem 1.4rem;
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    display: inline-block;
+  }
+
+  .btn-nav:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 18px rgba(245, 166, 35, 0.45);
+    opacity: 0.93;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(11, 15, 26, 0.97);
+    backdrop-filter: blur(16px);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .mobile-menu a:hover { color: var(--accent-gold); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 8rem 2.5rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(245,166,35,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-symbol {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28rem;
+    font-family: 'DM Serif Display', serif;
+    color: var(--text-primary);
+    opacity: 0.03;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-content {
+    max-width: 780px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid rgba(245,166,35,0.3);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.4s;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent-gold);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.6s;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.8s;
+  }
+
+  .btn-primary {
+    background: var(--accent-gold);
+    color: #0B0F1A;
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    transform: scale(1.05) translateY(-1px);
+    box-shadow: 0 6px 28px rgba(245, 166, 35, 0.5);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1.5px solid rgba(240,237,230,0.3);
+    padding: 0.85rem 2rem;
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(240,237,230,0.7);
+    background: rgba(240,237,230,0.05);
+    transform: translateY(-1px);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.2s;
+  }
+
+  .scroll-indicator span {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .scroll-arrow {
+    width: 16px;
+    height: 16px;
+    border-right: 1.5px solid var(--text-muted);
+    border-bottom: 1.5px solid var(--text-muted);
+    transform: rotate(45deg);
+    animation: bounce 1.6s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(4px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section {
+    padding: 6rem 2.5rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    color: var(--text-primary);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ─── SUBJECTS ─── */
+  #subjects { background: var(--bg-secondary); }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .subject-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem 1.5rem;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .subject-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s, border-color 0.25s;
+  }
+
+  .subject-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(245, 166, 35, 0.12), 0 0 0 1px rgba(245,166,35,0.25);
+    border-color: rgba(245,166,35,0.25);
+  }
+
+  .subject-icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.6rem;
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+    display: block;
+    line-height: 1;
+  }
+
+  .subject-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+  }
+
+  .subject-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ─── WHY CRUX ─── */
+  #why { background: var(--bg-primary); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .why-card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .why-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .why-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .why-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .why-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ─── METHOD ─── */
+  #method { background: var(--bg-secondary); }
+
+  .method-steps {
+    display: flex;
+    gap: 0;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    align-items: flex-start;
+  }
+
+  .method-connector {
+    position: absolute;
+    top: 2.4rem;
+    left: calc(33.33% - 10px);
+    width: calc(66.66% + 20px);
+    height: 1px;
+    background: repeating-linear-gradient(to right, var(--accent-gold) 0, var(--accent-gold) 6px, transparent 6px, transparent 12px);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .method-step {
+    flex: 1;
+    padding: 0 2rem;
+    position: relative;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .method-step.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .step-num-bg {
+    font-family: 'DM Serif Display', serif;
+    font-size: 7rem;
+    color: var(--text-primary);
+    opacity: 0.04;
+    line-height: 1;
+    position: absolute;
+    top: -1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .step-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 2px solid var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-dot-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent-gold);
+    font-weight: 500;
+  }
+
+  .step-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-desc {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials {
+    background: var(--bg-primary);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #testimonials::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .testi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-gold);
+    border-radius: 0 10px 10px 0;
+    padding: 1.75rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .testi-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .testi-quote {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .testi-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ─── STATS ─── */
+  #stats {
+    background: var(--bg-secondary);
+    padding: 5rem 2.5rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem;
+    color: var(--accent-gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+    letter-spacing: 0.04em;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  /* ─── CTA SECTION ─── */
+  #cta {
+    background: var(--bg-primary);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(245,166,35,0.1) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-content { position: relative; z-index: 1; }
+
+  .cta-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-cta-large {
+    background: var(--accent-gold);
+    color: #0B0F1A;
+    border: none;
+    padding: 1rem 2.8rem;
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .btn-cta-large:hover {
+    transform: scale(1.06) translateY(-2px);
+    box-shadow: 0 10px 40px rgba(245, 166, 35, 0.55);
+  }
+
+  .cta-note {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+    display: block;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg-secondary);
+    border-top: 2px solid var(--accent-gold);
+    padding: 3.5rem 2.5rem 1.5rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 3rem;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer-brand .logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .footer-brand .tagline {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent-gold); }
+
+  .footer-social {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .social-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .social-icon:hover {
+    border-color: var(--accent-gold);
+    background: rgba(245,166,35,0.08);
+  }
+
+  .social-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--text-muted);
+    transition: fill 0.2s;
+  }
+
+  .social-icon:hover svg { fill: var(--accent-gold); }
+
+  .footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .subjects-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: 1fr; max-width: 560px; }
+    .method-connector { display: none; }
+    .method-steps { flex-direction: column; gap: 2.5rem; align-items: center; }
+    .method-step { max-width: 400px; width: 100%; }
+    .testimonials-grid { grid-template-columns: 1fr; max-width: 560px; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-social { justify-content: flex-start; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-symbol { font-size: 14rem; right: -2%; opacity: 0.025; }
+    section { padding: 4rem 1.5rem; }
+    .subjects-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stats-row { gap: 2.5rem; }
+    .stat-num { font-size: 2.2rem; }
+  }
+
+  @media (max-width: 480px) {
+    .subjects-grid { grid-template-columns: 1fr; }
+    .hero-ctas { flex-direction: column; }
+    .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+    .stats-row { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">
+    <span class="nav-logo-name">Crux</span>
+    <span class="nav-logo-sub">· Maths &amp; Science Zone</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#why">Why Crux</a></li>
+    <li><a href="#method">Our Method</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#cta" class="btn-nav">Start Learning</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#subjects" class="mobile-link">Subjects</a>
+  <a href="#why" class="mobile-link">Why Crux</a>
+  <a href="#method" class="mobile-link">Our Method</a>
+  <a href="#testimonials" class="mobile-link">Testimonials</a>
+  <a href="#cta" class="btn-nav mobile-link" style="font-family:'Nunito',sans-serif;">Join Now</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-symbol">∑</div>
+  <div class="hero-content">
+    <span class="hero-badge">Crux · Maths &amp; Science Zone</span>
+    <h1 class="hero-title">Master Maths &amp; Science.<br><em>Actually Understand It.</em></h1>
+    <p class="hero-sub">Crux breaks down complex topics into clear, structured lessons — built for students who want results, not just grades.</p>
+    <div class="hero-ctas">
+      <a href="#subjects" class="btn-primary">Explore Subjects</a>
+      <a href="#method" class="btn-secondary">See How It Works</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjects">
+  <div class="section-header">
+    <p class="section-label">Curriculum</p>
+    <h2 class="section-title">What We Cover</h2>
+    <p class="section-sub">From foundational algebra to advanced physics — structured for every level.</p>
+  </div>
+  <div class="subjects-grid">
+    <div class="subject-card">
+      <span class="subject-icon">f(x)</span>
+      <div class="subject-name">Algebra &amp; Functions</div>
+      <div class="subject-desc">Build the language of mathematics from the ground up.</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-icon">∫</span>
+      <div class="subject-name">Calculus</div>
+      <div class="subject-desc">Limits, derivatives, and integrals — made intuitive.</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-icon">△</span>
+      <div class="subject-name">Geometry &amp; Trigonometry</div>
+      <div class="subject-desc">Spatial reasoning and the mathematics of angles.</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-icon">σ</span>
+      <div class="subject-name">Statistics &amp; Probability</div>
+      <div class="subject-desc">Understand data, uncertainty, and inference deeply.</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-icon">⚡</span>
+      <div class="subject-name">Physics</div>
+      <div class="subject-desc">Mechanics, waves, electricity — the laws of reality.</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-icon">⚗</span>
+      <div class="subject-name">Chemistry</div>
+      <div class="subject-desc">Reactions, bonding, and the structure of matter.</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-icon">🧬</span>
+      <div class="subject-name">Biology</div>
+      <div class="subject-desc">Cells, systems, and the science of living things.</div>
+    </div>
+    <div class="subject-card">
+      <span class="subject-icon">{ }</span>
+      <div class="subject-name">CS &amp; Logic</div>
+      <div class="subject-desc">Algorithms, logic gates, and computational thinking.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CRUX -->
+<section id="why">
+  <div class="section-header">
+    <p class="section-label">The Difference</p>
+    <h2 class="section-title">Why Students Choose Crux</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">◈</span>
+      <div class="why-title">Concept-First Teaching</div>
+      <p class="why-desc">We explain the 'why' before the 'how'. No memorisation without meaning.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">◎</span>
+      <div class="why-title">Exam-Aligned Content</div>
+      <p class="why-desc">Every topic mapped to your syllabus. No wasted effort.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">▦</span>
+      <div class="why-title">Visual &amp; Structured</div>
+      <p class="why-desc">Diagrams, step-by-step breakdowns, and clean formatting — always.</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">◉</span>
+      <div class="why-title">Progress That Shows</div>
+      <p class="why-desc">Track your understanding topic by topic, not just by marks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section id="method">
+  <div class="section-header">
+    <p class="section-label">How It Works</p>
+    <h2 class="section-title">The Crux Method</h2>
+  </div>
+  <div class="method-steps">
+    <div class="method-connector"></div>
+    <div class="method-step">
+      <div class="step-num-bg">1</div>
+      <div class="step-dot"><span class="step-dot-num">01</span></div>
+      <div class="step-title">Understand the Core</div>
+      <p class="step-desc">Every lesson starts with the foundational concept explained in plain language.</p>
+    </div>
+    <div class="method-step">
+      <div class="step-num-bg">2</div>
+      <div class="step-dot"><span class="step-dot-num">02</span></div>
+      <div class="step-title">Work Through It</div>
+      <p class="step-desc">Guided examples, solved step-by-step with annotations.</p>
+    </div>
+    <div class="method-step">
+      <div class="step-num-bg">3</div>
+      <div class="step-dot"><span class="step-dot-num">03</span></div>
+      <div class="step-title">Apply &amp; Test</div>
+      <p class="step-desc">Practice problems and self-checks to lock in your understanding.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header" style="position:relative;z-index:1;">
+    <p class="section-label">Student Stories</p>
+    <h2 class="section-title">Heard from Students</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <p class="testi-quote">"I used to dread calculus. Crux made it feel logical, not magical."</p>
+      <span class="testi-name">Aryan S. — Class 12</span>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"The way chemistry reactions are broken down here — no other platform does it like this."</p>
+      <span class="testi-name">Priya M. — JEE Aspirant</span>
+    </div>
+    <div class="testi-card">
+      <p class="testi-quote">"Finally understood why statistics works, not just how to use formulas."</p>
+      <span class="testi-name">Rohan T. — Undergraduate</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-row">
+    <div class="stat-item">
+      <span class="stat-num" data-target="12000" data-suffix="+">0</span>
+      <span class="stat-label">Students Enrolled</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="95" data-suffix="%">0</span>
+      <span class="stat-label">Concept Clarity Rate</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="40" data-suffix="+">0</span>
+      <span class="stat-label">Topics Covered</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="4.9" data-suffix="★" data-decimal="true">0</span>
+      <span class="stat-label">Average Rating</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-content">
+    <h2 class="cta-title">Ready to actually<br><em style="font-style:italic;color:var(--accent-gold)">understand it?</em></h2>
+    <p class="cta-sub">Join thousands of students who stopped guessing and started knowing.</p>
+    <a href="#" class="btn-cta-large">Join Crux — It's Free</a>
+    <span class="cta-note">No credit card required. Start in 2 minutes.</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-text">Crux</span>
+      <span class="tagline">"Where clarity meets curiosity."</span>
+    </div>
+    <div class="footer-links">
+      <a href="#subjects">Subjects</a>
+      <a href="#method">Method</a>
+      <a href="#">About</a>
+      <a href="#">Privacy</a>
+    </div>
+    <div class="footer-social">
+      <!-- Twitter/X -->
+      <a href="#" class="social-icon" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <!-- Instagram -->
+      <a href="#" class="social-icon" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <!-- YouTube -->
+      <a href="#" class="social-icon" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Crux. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // HAMBURGER
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // INTERSECTION OBSERVER - cards
+  const animTargets = document.querySelectorAll('.subject-card, .why-card, .method-step, .testi-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const delay = parseInt(entry.target.dataset.delay || 0);
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  animTargets.forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 80;
+    observer.observe(el);
+  });
+
+  // COUNTER ANIMATION
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const isDecimal = el.dataset.decimal === 'true';
+    const duration = 1600;
+    const start = performance.now();
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+      el.textContent = (isDecimal ? current.toFixed(1) : Math.floor(current).toLocaleString()) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  let statsAnimated = false;
+  const statsSection = document.getElementById('stats');
+  const statsObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !statsAnimated) {
+      statsAnimated = true;
+      document.querySelectorAll('.stat-num').forEach(el => animateCounter(el));
+      statsObserver.disconnect();
+    }
+  }, { threshold: 0.3 });
+  statsObserver.observe(statsSection);
+</script>
+</body>
+</html>
